@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Messages</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      background-color: #121212;
+      color: #fff;
+      padding: 30px;
+    }
+    table {
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Saved Messages</h2>
+    <button class="btn btn-danger mb-3" id="deleteAll">Delete All</button>
+    <table class="table table-dark table-bordered">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Mobile</th>
+          <th>Email Subject</th>
+          <th>Message</th>
+        </tr>
+      </thead>
+      <tbody id="dataBody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const dataBody = document.getElementById('dataBody');
+    const allData = JSON.parse(localStorage.getItem('contactData')) || [];
+
+    allData.forEach((item, index) => {
+      dataBody.innerHTML += `
+        <tr>
+          <td>${index + 1}</td>
+          <td>${item.name}</td>
+          <td>${item.email}</td>
+          <td>${item.mobile}</td>
+          <td>${item.subject}</td>
+          <td>${item.message}</td>
+        </tr>`;
+    });
+
+    document.getElementById('deleteAll').addEventListener('click', () => {
+      localStorage.removeItem('contactData');
+      dataBody.innerHTML = '';
+      alert('All messages deleted!');
+    });
+  </script>
+</body>
+</html>
